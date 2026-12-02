@@ -20,12 +20,24 @@
     "nl": {
       "value": "bosui, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Salladslök, rå",
+      "method": "machine"
     }
   },
   "aliases": [
     {
       "language_code": "en",
       "value": "scallion",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "vårlök",
       "kind": "synonym",
       "method": "machine",
       "match_scope": "candidate_only",

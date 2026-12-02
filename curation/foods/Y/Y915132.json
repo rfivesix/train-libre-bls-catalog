@@ -20,8 +20,29 @@
     "nl": {
       "value": "Knackworst met aardappelsalade en mosterd",
       "method": "human"
+    },
+    "sv": {
+      "value": "Knackkorv med potatissallad och senap",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "knacker med potatissallad och senap",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "knackwurst med potatissallad och senap",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

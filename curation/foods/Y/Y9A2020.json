@@ -20,8 +20,21 @@
     "nl": {
       "value": "Hazelnootroomijs met ei",
       "method": "human"
+    },
+    "sv": {
+      "value": "Hasselnötsglass med äggula",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "hasselnötsglass",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

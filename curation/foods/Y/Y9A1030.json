@@ -20,8 +20,21 @@
     "nl": {
       "value": "Vegan tofu-burger",
       "method": "human"
+    },
+    "sv": {
+      "value": "Vegansk tofuburgare",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "tofuburgare vegan",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

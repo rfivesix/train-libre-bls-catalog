@@ -20,8 +20,21 @@
     "nl": {
       "value": "Gebakken kwarkpannenkoekjes van gistdeeg",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekta Quarkkeulchen av rörd jästdeg",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "stekta kvargplättar av rörd jästdeg",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "dairy"
 }

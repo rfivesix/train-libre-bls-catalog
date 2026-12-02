@@ -20,8 +20,21 @@
     "nl": {
       "value": "Kwark-mokkacrème",
       "method": "human"
+    },
+    "sv": {
+      "value": "Kvarg- och mockakräm",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "kvarg-mockakräm",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "dairy"
 }

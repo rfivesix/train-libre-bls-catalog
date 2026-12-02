@@ -20,8 +20,21 @@
     "nl": {
       "value": "Gebakken kwark-aardappelpannenkoekjes",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekta Quarkkeulchen (med potatis)",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "stekta kvargplättar med potatis",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "dairy"
 }

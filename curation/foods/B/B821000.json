@@ -20,6 +20,10 @@
     "nl": {
       "value": "Paneermeel",
       "method": "human"
+    },
+    "sv": {
+      "value": "Ströbröd",
+      "method": "machine"
     }
   },
   "aliases": [
@@ -28,6 +32,14 @@
       "value": "Brot",
       "kind": "synonym",
       "method": "human",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "skorpmjöl",
+      "kind": "synonym",
+      "method": "machine",
       "match_scope": "candidate_only",
       "review_status": "candidate_only"
     }

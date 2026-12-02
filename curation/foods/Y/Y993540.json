@@ -20,8 +20,21 @@
     "nl": {
       "value": "Vanilleroomijs met warme chocoladesaus",
       "method": "human"
+    },
+    "sv": {
+      "value": "Vaniljgräddglass med varm chokladsås",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "vaniljglass med varm chokladsås",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

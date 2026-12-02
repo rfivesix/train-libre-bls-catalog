@@ -20,8 +20,21 @@
     "nl": {
       "value": "Citroen-yoghurtcrème met gelatine",
       "method": "human"
+    },
+    "sv": {
+      "value": "Citron- och yoghurtkräm (med gelatin)",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "citron-yoghurtkräm",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "dairy"
 }

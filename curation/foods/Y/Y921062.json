@@ -20,8 +20,29 @@
     "nl": {
       "value": "Döner kebab in platbrood gevuld met gegrild kalfs- en rundvlees, rauwkost en saus",
       "method": "human"
+    },
+    "sv": {
+      "value": "Döner kebab, fladenbröd fyllt med grillat kött (kalv/nöt), råkost och sås",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "kebab med bröd",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "döner kebab i bröd",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

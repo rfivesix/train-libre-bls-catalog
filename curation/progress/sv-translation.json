@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "baseline": {
+    "foods": 7140,
+    "food_sv": 0,
+    "categories": 20,
+    "nutrient_components": 138,
+    "default_portions": 3,
+    "note": "Baseline inspected before Swedish work; pre-existing untracked dist/release-es-nl-review/ preserved."
+  },
+  "chunks": [
+    {
+      "id": "vocabulary",
+      "scope": {
+        "categories": "all 20 category IDs in curation/categories.json",
+        "nutrient_components": "all 138 codes in data/source/bls/4.0/nutrient_components.json",
+        "nutrient_groups": "all distinct source group pairs",
+        "default_portions": "all 3 existing portions"
+      },
+      "status": "complete",
+      "completed_coverage": {
+        "categories": 20,
+        "nutrient_components": 138,
+        "nutrient_groups": 16,
+        "default_portions": 3
+      },
+      "validation": [
+        "Verified exact component and group key coverage, nonempty translations, 20 category labels and 3 portion labels; inspected terminology and diff.",
+        "Subagent compared edited existing data with HEAD after removing sv; no other changes."
+      ],
+      "terminology_decisions": [
+        "kostfiber; tillgängliga kolhydrater; sockeralkoholer"
+      ],
+      "unresolved_questions": [
+        "Biochemical terminology merits specialist review; F18:2C9T11 German source includes n-7 while English omits it; Swedish preserves German qualifier."
+      ]
+    },
+    {
+      "id": "foods-01",
+      "scope": {
+        "sorted_code_first": "B101000",
+        "sorted_code_last": "C221132",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/English/Swedish name triples; load_curation validated all overlays and aliases.",
+        "Compared every overlay with HEAD after removing Swedish additions: no unrelated changes; 3 Swedish candidate-only aliases."
+      ],
+      "terminology_decisions": [
+        "fralla; knäckebröd versus krispbröd; kärnmjölk; kvarg; kummin; preserve grain proportions and preparation"
+      ],
+      "unresolved_questions": [
+        "B254000/B254072 other grain unspecified in source; Swedish does not name one.",
+        "B723* Laugengebäck rendered lutbehandlat bröd without assuming shape.",
+        "C138000 German says oat bran; English says oat bran flakes; rendered havrekli."
+      ]
+    },
+    {
+      "id": "foods-02",
+      "scope": {
+        "sorted_code_first": "C222000",
+        "sorted_code_last": "D305000",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/English/Swedish name triples; corrected D300600 and D2A2000.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; 8 candidate-only aliases."
+      ],
+      "terminology_decisions": [
+        "fullkornskross; grön dinkel (Grünkern); riskakor; smördeg and mördeg",
+        "Retained Schwarzwälder Kirschtorte for D300600 since Swedish Schwarzwaldtårta is a different cake."
+      ],
+      "unresolved_questions": [
+        "Grünkern is immature kiln-dried spelt: grön dinkel is descriptive; native/specialist review advisable.",
+        "D132100 German Spiegeleierkuchen and English apricot cheese cake: retained both senses without specifying cheese type.",
+        "D1A2200/D1A4100 clear glaze in German versus gelatin glaze in English: rendered klar glasyr."
+      ]
+    },
+    {
+      "id": "foods-03",
+      "scope": {
+        "sorted_code_first": "D306000",
+        "sorted_code_last": "D740400",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/English/Swedish name triples; corrected D623400 and D623500 to avoid implying sweet cake batter for savoury waffles.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "Preserve German specialty names where Swedish counterparts misidentify the food: Prinzregententorte, Eierschecke, Lebkuchen, Baumkuchen.",
+        "Use rörd smet for savoury Rührmasse."
+      ],
+      "unresolved_questions": [
+        "D411200 and D432100 Rehrücken are cakes, not meat.",
+        "D4A6000 Eierschecke retains German name and English cheese/egg-cream description.",
+        "Lebkuchen Swedish descriptions are approximate; D610600/D610700 English specifies almond, German only specifies egg-white preparation. Native pastry terminology review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-04",
+      "scope": {
+        "sorted_code_first": "D740500",
+        "sorted_code_last": "F081100",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/English/Swedish name triples.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "wienerdeg/wienerbröd for Plunder; retain Buchteln, Ausgezogene, Schupfnudeln and Semmelknödel with descriptive terms; cheesecake for unspecified Käsekuchen"
+      ],
+      "unresolved_questions": [
+        "D750100 English mentions sugar icing but German merely says Amerikaner; Swedish includes English detail.",
+        "D9A2300/D9A3300 cheesecake avoids implying Swedish ostkaka; native specialty pastry review advisable.",
+        "F013700/F023700 German says sweeteners, English artificial sweeteners; Swedish uses broader German wording."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-05",
+      "scope": {
+        "sorted_code_first": "F081600",
+        "sorted_code_last": "F6A6902",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms for source ambiguities.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; 4 candidate-only aliases."
+      ],
+      "terminology_decisions": [
+        "sötkörsbär/surkörsbär; sviskonplommon; renklodplommon; physalis; matbanan; sötningsmedel"
+      ],
+      "unresolved_questions": [
+        "German gedünstet / English stewed rendered sjuden/sjudet/sjudna; nuance merits native review.",
+        "F407100 Moosbeere/small cranberry rendered tranbär without asserting species.",
+        "F605100 preserves both pompelmus/pomelo as in German."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-06",
+      "scope": {
+        "sorted_code_first": "F6B6902",
+        "sorted_code_last": "G480262",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms; corrected G341900 to tillagningsklar.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; 2 candidate-only aliases."
+      ],
+      "terminology_decisions": [
+        "gedünstet = sjuden; gedämpft = ångkokt; geschmort = bräserad; Kaiser vegetables rendered morot, blomkål och broccoli per English"
+      ],
+      "unresolved_questions": [
+        "G420 Stielmus/Rübstiel rendered rovblast; G431 Bologneser Fenchel rendered fänkålsblad/bladfänkål; species/form merits review.",
+        "G012902/G311802 gesäuert rendered syrligt inlagd without asserting fermentation or vinegar."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-07",
+      "scope": {
+        "sorted_code_first": "G480282",
+        "sorted_code_last": "G760200",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; 3 candidate-only aliases."
+      ],
+      "terminology_decisions": [
+        "salladslök; pärllök; silverlök; kålrot vs rova; svartrot; persiljerot; vaxbönor; preserve pumpkin species"
+      ],
+      "unresolved_questions": [
+        "G488 Silberzwiebel / silverskin onion rendered silverlök; cultivar/regional usage merits review.",
+        "sjuden remains an approximation of gedünstet."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-08",
+      "scope": {
+        "sorted_code_first": "G760232",
+        "sorted_code_last": "K280100",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "mogna gröna ärtor; limabönor/smörbönor; svartögda bönor; sojaböngroddar versus mungbönsgroddar; distinguish lactic fermentation from syrligt inlagd"
+      ],
+      "unresolved_questions": [
+        "K241200/K241232 halb und halb rendered raw and cooked potatoes, conventional Knödel meaning but deserves source review.",
+        "G891102 Honiggurke retained literally; English only says sweet cucumber.",
+        "H739/H740 Gartenbohne/haricot rendered trädgårdsbönor; native review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-09",
+      "scope": {
+        "sorted_code_first": "K280200",
+        "sorted_code_last": "M313600",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "läcker riska; björksopp; tegelsopp; smörsopp; mörk honungsskivling; retain cheese fat percentage in dry matter; 1.5% milk described rather than calling lättmjölk"
+      ],
+      "unresolved_questions": [
+        "K702 German unspecified Trüffel, English specifies Périgord black truffle, rendered svart tryffel; mushroom species names merit specialist review.",
+        "M112300 opastöriserad mjölk (råmjölk): råmjölk can also mean colostrum.",
+        "M121 Dickmilch/Sauermilch described as tjock syrad mjölk; M182 evaporated milk rendered kondenserad mjölk without added-sugar assumption."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-10",
+      "scope": {
+        "sorted_code_first": "M3A4300",
+        "sorted_code_last": "N630500",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Original subagent hit usage limit after writing; a new subagent resumed the same chunk and reviewed all 250 German/English/Swedish triples.",
+        "Parent reviewed all 250 German/Swedish pairs; load_curation passed and HEAD comparison found no unrelated edits; no aliases."
+      ],
+      "terminology_decisions": [
+        "Use mjuk ost rather than mjukost (processed spread); kornig färskost rather than a brand; Kochkäse (tysk kokt ost); retain fat in dry matter."
+      ],
+      "unresolved_questions": [
+        "N491000 halb und halb retained literally because ratio/reference unspecified; N019000 lemon/peach slash interpreted as alternatives.",
+        "Native terminology review advisable for specialist German cheeses."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-11",
+      "scope": {
+        "sorted_code_first": "N630600",
+        "sorted_code_last": "R810000",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "Keep alkoholfritt and 0,0 volymprocent distinct; avoid Swedish lättöl for German Leichtbier; retain fat bounds; palmolja versus palmkärnolja; skirat smör (smörolja)"
+      ],
+      "unresolved_questions": [
+        "P355000 German Most rendered äppelmust following English apple must.",
+        "P1A4000 Leichtbier described as öl med låg alkoholhalt rather than assigning a Swedish legal category.",
+        "R381200 Sukkade/candied lemon peel rendered sukat/kanderat citronskal; specialist review of traditional beverages and margarine types advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-12",
+      "scope": {
+        "sorted_code_first": "R811000",
+        "sorted_code_last": "S581900",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "klar tårtglasyr; halvbitter mörk choklad versus bitter choklad; preserve ice cream flavors, cones and egg liqueur"
+      ],
+      "unresolved_questions": [
+        "R930/R931 gestreckt rendered utblandad; R942000 German water/sugar versus English gelatin.",
+        "S142100–S142400 Apfel-/Birnenkraut described as concentrated fruit spread; English calls sweetened where German is unqualified.",
+        "S581100 Candycreme rendered mjuk nougatkräm following English; native confectionery review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-13",
+      "scope": {
+        "sorted_code_first": "S582000",
+        "sorted_code_last": "T309200",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms; corrected S621100/S621200 brandy versus cognac and S671000 semisweet chocolate.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "sepiabläckfisk; pigghaj; gråsej; alaskasej; blåkveite; preserve frozen state, cooking method, oil, drainage and conservation"
+      ],
+      "unresolved_questions": [
+        "S820000 German nut cream, English hazelnut: rendered hasselnötskräm.",
+        "T102702 German Bückling (hot-smoked herring), English omits smoked: retained German.",
+        "Specialist review of fish names and confectionery advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-14",
+      "scope": {
+        "sorted_code_first": "T309252",
+        "sorted_code_last": "T793200",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "rödtunga; bäckröding; sik; puckellax; kungslax; havskatt; kungsfisk; vanlig sandmussla; preserved cooking, frozen state, oil, drainage and conservation"
+      ],
+      "unresolved_questions": [
+        "T417 German Wildlachs vs English Pacific salmon rendered vildlax.",
+        "T617 Schafskopf (Meerbrasse)/sheepshead rendered Sheepshead (havsbraxen); specialist Swedish species terminology review needed.",
+        "T406 multiple Coregonus names rendered sik; fish terminology merits specialist review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-15",
+      "scope": {
+        "sorted_code_first": "T793262",
+        "sorted_code_last": "U281162",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; normalized initial capitalization, corrected T860100 sardellpasta and U163 to meat for roulades.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "pilgrimsmussla; venusmussla; gråsej/alaskasej; korvsmet; nötbog; högrev; framlägg; preserve frozen state, cooking, curing and cut"
+      ],
+      "unresolved_questions": [
+        "T800100 source 1/1 trocken rendered hel, torr; meaning merits review.",
+        "U067 Kalbskäse retained as German specialty with descriptive veal/pork sausage mixture; native meat-cut review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-16",
+      "scope": {
+        "sorted_code_first": "U281200",
+        "sorted_code_last": "U642272",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised U284 to nötkött (höft).",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "nötbaklägg; kalvbog/kalvlägg; fläskkarré; retain cooking, freezing, curing and fat classifications"
+      ],
+      "unresolved_questions": [
+        "Meat-cut mapping merits specialist review: U485/U543 Nuss as fransyska, U486 Unterschale as ytterlår, U576 Hüfte/Schinkenspeck as höft/skinkfläsk, U579 German svålstek versus English silverside.",
+        "U532182 English erroneously includes raw; German cooked description followed."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-17",
+      "scope": {
+        "sorted_code_first": "U642300",
+        "sorted_code_last": "U985200",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised cured-meat labels and adjective agreement.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "fläskframlägg/baklägg; distinguish får/hammel/lamm; Rohpökelware = råsaltad, Kochpökelware = rimmad, kokt per English source"
+      ],
+      "unresolved_questions": [
+        "Meat-cut mapping U684 fransyska, U686 ytterlår, U687 innanlår and cured-meat terminology merit specialist review.",
+        "U882242/U883242 German bräserad followed over English baked."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-18",
+      "scope": {
+        "sorted_code_first": "U990100",
+        "sorted_code_last": "V484100",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; corrected grammatical agreement for V221.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "hjort/rådjur; tamkanin/vildkanin; matsnäckor; poulard; höns; retain skin, frozen state, marinade and preparation"
+      ],
+      "unresolved_questions": [
+        "V475242/262/282 German omits skin but English specifies it; included med skinn.",
+        "Meat and poultry terminology merits native review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-19",
+      "scope": {
+        "sorted_code_first": "V484142",
+        "sorted_code_last": "W146000",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "Retain Mettwurst, Teewurst, Zervelatwurst and other German specialties; distinguish kycklingöverlår/underlår, organ names and frozen/cooking states"
+      ],
+      "unresolved_questions": [
+        "V913200 German hare versus English rabbit: retained hare.",
+        "V552100/132 Gekröse/pluck rendered innanmäte; W009000 mosaic edge and W006–008 roulade sausage terminology descriptive, specialist review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-20",
+      "scope": {
+        "sorted_code_first": "W147000",
+        "sorted_code_last": "W415072",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; corrected W278400 sardeller to avoid Swedish ansjovis ambiguity.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "Retain German sausage specialty names; translate preparation and raw-cured pork as råsaltat"
+      ],
+      "unresolved_questions": [
+        "W278200/W399100 Lachsschinken rendered råsaltad rullad fläskytterfilé; W259000/W361–368 pressylta terminology merits specialist review.",
+        "W153100 German energy-reduced vs English reduced-fat: German followed.",
+        "Raw and cured sausage distinctions merit native review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-21",
+      "scope": {
+        "sorted_code_first": "W415082",
+        "sorted_code_last": "X270440",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised W530052 cooking wording and X1A8030 cream alternatives.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "råsaltad/rimmad for cured meats; retain Kassler/Fleischkäse and German sausage names; preserve raw/cooked, marinades and fat content"
+      ],
+      "unresolved_questions": [
+        "German followed for X1A1080 bacon and W981300 beer batter; X1A8030 sour/sweet cream treated as alternatives.",
+        "Stycknings- and cured-meat terminology, färskkorngröt and lutfralla merit native review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-22",
+      "scope": {
+        "sorted_code_first": "X270810",
+        "sorted_code_last": "X436343",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "sardeller; gräddfil for sour cream; ljus/vit and mörk/brun grundsås; klar kraftig buljong for consommé; soppinlägg"
+      ],
+      "unresolved_questions": [
+        "X412113 German pork sausage filling versus English pork/spinach: included both.",
+        "X3A6010 German coconut vs English coconut cream: kokosgrädde.",
+        "Schmand retained as specialty; X365062 Punschsauce as Punschsås merits native review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-23",
+      "scope": {
+        "sorted_code_first": "X437143",
+        "sorted_code_last": "X532043",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised X441653, X437143 and X459263.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "Retain Spätzle, Maultaschen, Kassler, Königinsuppe and named stews; grön dinkel, soppgrönsaker, redd, sjuden; Kaisergemüse as morot/blomkål/broccoli"
+      ],
+      "unresolved_questions": [
+        "X437143 Leberreis retained as specialty; X441653 Königinsuppe preserved to avoid confusing Swedish berry soup.",
+        "X493563 German generic vinbär vs English red currant: Swedish retains red."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-24",
+      "scope": {
+        "sorted_code_first": "X532142",
+        "sorted_code_last": "X682533",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs and selected English terms.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "sjuden for gedünstet; ljus grundsås; retain Mettwurst, Teltower Rübchen, Schupfnudeln and named potato specialties"
+      ],
+      "unresolved_questions": [
+        "X565043/X5A6010/X5A9050 English adds lemon and salt absent in German, included; X572153 English adds soppgrönsaker.",
+        "X651823 Tiroler Geröstel retained as specialty because English description differs; X678212 potato Maultaschen rendered potatisknyten. Native review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-25",
+      "scope": {
+        "sorted_code_first": "X693412",
+        "sorted_code_last": "X9A6020",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised X914133 feferoni and X6A1020 grammatical agreement.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "retain Labskaus, Spätzle, Maultaschen, Schinkenfleckerl, Germknödel, Flammkuchen; sjuden, grön dinkel, sardeller, havrekross"
+      ],
+      "unresolved_questions": [
+        "X746023 English adds semolina absent German; X760* English adds spinach absent German: included.",
+        "X810413 aufgezogen nuance not expressed beyond baked; X9A3020 Schmand retained as specialty; native review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-26",
+      "scope": {
+        "sorted_code_first": "X9A6030",
+        "sorted_code_last": "Y422032",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised gedünstet wording for consistency, two hammel labels and Y2A1010 Lachsschinken.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "Retain Fleischkäse, Leberkäse, Königsberger Klopse, Sauerbraten, Saumagen; Kasseler rimmad och rökt; geschmort bräserad and gedünstet sjuden"
+      ],
+      "unresolved_questions": [
+        "Y144512 English adds white wine absent German, included; Y016242 English identifies cured hock, included.",
+        "Lachsschinken wording and native culinary review advisable."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-27",
+      "scope": {
+        "sorted_code_first": "Y435112",
+        "sorted_code_last": "Y730343",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Reviewed all 250 German/Swedish name pairs; revised Rotzunge to rödtunga, hammel wording and alaskasej.",
+        "load_curation passed; all 250 overlays compared with HEAD after removing Swedish additions: no unrelated changes; no aliases."
+      ],
+      "terminology_decisions": [
+        "gedünstet = sjuden, gedämpft = ångkokt, geschmort = bräserad; retain Rehpfeffer, Ragout fin and Hamburger Pannfisch"
+      ],
+      "unresolved_questions": [
+        "Y616433 German says stewed while English baked; Y686612 English mentions beer but German does not: German followed.",
+        "Fish and specialty names merit native specialist review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-28",
+      "scope": {
+        "sorted_code_first": "Y730443",
+        "sorted_code_last": "Y882010",
+        "count": 250,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 250,
+      "validation": [
+        "Original subagent hit usage limit after writing 250 entries; new sv-translator subagent resumed and revised 43 entries (Quark->kvarg, Quarkkeulchen, Rote Grütze, Red currant consistency, grundsås, forell, frallor, Fruitmichel, beträufelt) and added 25 candidate_only Swedish aliases.",
+        "Parent reviewed all 250 German/English/Swedish triples; load_curation passed; HEAD comparison after stripping Swedish additions confirmed zero unrelated modifications and 25 candidate_only aliases."
+      ],
+      "terminology_decisions": [
+        "Standardize Quark -> kvarg across all 25 Quark items; retain Quarkkeulchen with kvargplättar aliases.",
+        "Standardize Rote Grütze -> Rote Grütze (rödgröt) with röd bärkräm / rödgröt candidate_only aliases; retain Fruchtgrütze/Apfelgrütze etc. as -kräm and Buchweizengrütze as bovetegröt.",
+        "Align Johannisbeer desserts (Y841212, Y843212, Y847950, Y856353, Y865312) with EN Red currant -> rödvinbärs-/röda vinbär plus unqualified vinbär- aliases.",
+        "Retain German dessert specialties (Kochkäse, Karthäuser Klöße, Dampfnudeln, Rohrnudeln, Scheiterhaufen, Kirschenmichel, Kirschplotzer, Fruchtmichel, Apfelschmarren, Rumtopf, Welfencreme) with concise Swedish glosses."
+      ],
+      "unresolved_questions": [
+        "Johannisbeer entries in DE omit color while EN specifies Red currant; Swedish follows EN with unqualified vinbär- aliases.",
+        "Y844253 source DE typo Rharbarbergrütze and EN compote vs jelly nuance; rendered Rabarberkräm med vaniljsås.",
+        "Dessert specialty glosses (Dampfnudeln, Rohrnudeln, Scheiterhaufen, Kirschenmichel, Kirschplotzer, Fruchtmichel, Welfencreme, Rote Grütze) merit native Swedish culinary review."
+      ],
+      "remaining_ids": []
+    },
+    {
+      "id": "foods-29",
+      "scope": {
+        "sorted_code_first": "Y882150",
+        "sorted_code_last": "Y9A2050",
+        "count": 140,
+        "definition": "inclusive lexical range of existing curation/foods BLS codes"
+      },
+      "status": "complete",
+      "completed_coverage": 140,
+      "validation": [
+        "sv-translator subagent translated all 140 entries (Y882150-Y9A2050) and added 79 candidate_only Swedish aliases across 54 files.",
+        "Parent reviewed all 140 German/English/Swedish triples; adjusted Y890463 to plural Ugnsbakade Salzburger Nockerl.",
+        "load_curation passed; HEAD comparison across all 140 overlays after stripping Swedish additions confirmed zero unrelated changes."
+      ],
+      "terminology_decisions": [
+        "Standardize Quark -> kvarg with EN fat-in-dry-matter qualifiers preserved; Grüne Grütze -> Grüne Grütze (grön fruktkräm).",
+        "Distinguish Cremeeis (*glass med äggula) from Sahneeis (*gräddglass); retain Kaiserschmarren, Salzburger Nockerl, Pfitzauf/Kuchenmichel, Zabaione, Fürst-Pückler-glass, Tartufo di Pizzo, Bockwurst, Bratwurst, Rostbratwurst, Currywurst.",
+        "Render Frikadelle as Köttfärsbiff (with pannbiff aliases), Knacker as Knackkorv, Brühwurst as Skållad korv, Wiener Würstchen as Wienerkorv, Lahmacun as Turkisk pizza (lahmacun), and Rohkost as råkost."
+      ],
+      "unresolved_questions": [
+        "Y883340 Schwarzwaldbecher and Y886240 Joghurtcreme: EN unpacks components (cherry brandy/chocolate; gelatine) omitted in DE; included gelatine on Y886240 and added EN-derived alias on Y883340.",
+        "Y912* Frikadelle (DE patty vs EN Meatball): followed DE Köttfärsbiff with pannbiff candidate_only aliases.",
+        "Y997043 Eiskaffee rendered literally as Iskaffe without assuming ice cream absent from DE/EN labels."
+      ],
+      "remaining_ids": []
+    }
+  ],
+  "integration": {
+    "status": "complete",
+    "validation": [
+      "Source validation passed: 7140 foods, 985320 nutrient facts, 138 components compared field by field.",
+      "Strict build correctly rejected B101000 missing sv before food chunk finished.",
+      "Preview build succeeded; SQLite integrity and foreign-key checks passed; 138 Swedish nutrient rows, 16 distinct groups, 3 Swedish portion labels; no Swedish food rows at build start.",
+      "Preview rebuilt after foods-01: 250 sv food/category rows and 3 sv aliases, 7140 es and 7140 nl rows; SQLite integrity and foreign-key checks passed.",
+      "Packager correctly rejects preview builds.",
+      "JSON Schema validation passed for categories, nutrient translations, and all 7140 food overlays.",
+      "Strict build after 500 names correctly rejected first missing Swedish name D306000.",
+      "Preview rebuilt after foods-03: 750 Swedish food/category rows, 11 sv aliases; integrity and foreign-key checks passed.",
+      "Strict build after foods-04 correctly rejected F081600, the first missing sv name.",
+      "Preview rebuilt after foods-05: 1250 Swedish food/category rows and 15 Swedish aliases; integrity and foreign-key checks passed.",
+      "Preview rebuilt after foods-10: 2500 Swedish food/category rows and 20 Swedish aliases; integrity and foreign-key checks passed.",
+      "Preview rebuilt after foods-17: 4250 Swedish food/category rows and 20 Swedish aliases; integrity and foreign-key checks passed.",
+      "Full 7,140-food HEAD comparison and JSON Schema validation passed (categories, nutrient-translations-sv, and all 7,140 food overlays; 0 errors; 124 sv candidate_only aliases; 3 sv default_portion labels).",
+      "Source validation passed after all edits: 7,140 foods, 985,320 nutrient facts, 138 components compared field by field.",
+      "Strict app build (build-app --version 4.0 --output dist/train_libre_base_foods.db --force) passed in release-candidate mode: schema_version=4, 7,140 es/nl/sv food_translations (21,420 total), 138 sv nutrient_translations across 16 groups, 3 sv portion labels, 124 sv aliases (830 total aliases), PRAGMA integrity_check=ok, PRAGMA foreign_key_check=[].",
+      "Local release packaging check (package_catalog_release.py --version 4.0.0-sv-check to temp dir) passed and validated against schemas/release-manifest.schema.json (schema_version=4, min_app_schema_version=4, expected_food_count=7140, food_translation_count=21420); not published."
+    ],
+    "remaining": []
+  },
+  "next_chunk": null
+}

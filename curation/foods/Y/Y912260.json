@@ -20,8 +20,21 @@
     "nl": {
       "value": "Gehaktburger met gebakken aardappelen van rauwe aardappel en tomatenketchup",
       "method": "human"
+    },
+    "sv": {
+      "value": "Köttfärsbiff med stekt potatis av rå potatis och tomatketchup",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "pannbiff med stekt potatis och tomatketchup",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

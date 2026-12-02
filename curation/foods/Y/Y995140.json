@@ -20,8 +20,21 @@
     "nl": {
       "value": "Peer Belle-Hélène",
       "method": "human"
+    },
+    "sv": {
+      "value": "Päron Helene",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "päron heléna",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

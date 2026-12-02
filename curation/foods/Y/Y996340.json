@@ -20,8 +20,21 @@
     "nl": {
       "value": "Chocolade-ijs met ei",
       "method": "human"
+    },
+    "sv": {
+      "value": "Chokladglass med äggula",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "chokladglass",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

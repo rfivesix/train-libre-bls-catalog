@@ -20,8 +20,21 @@
     "nl": {
       "value": "Aardappelen uit de oven met kruidenkwark",
       "method": "human"
+    },
+    "sv": {
+      "value": "Bakad potatis med örtkvarg",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "bakpotatis med örtkvarg",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

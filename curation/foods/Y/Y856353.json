@@ -20,8 +20,21 @@
     "nl": {
       "value": "Rodebessengelei met slagroom",
       "method": "human"
+    },
+    "sv": {
+      "value": "Rödvinbärsgelé med vispgrädde",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "vinbärsgelé med vispgrädde",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

@@ -20,8 +20,21 @@
     "nl": {
       "value": "Rijstpap met melk (3,5% vet) en rodevruchtenpudding",
       "method": "human"
+    },
+    "sv": {
+      "value": "Risgrynsgröt med mjölk 3,5 % fett och Rote Grütze (rödgröt)",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "risgrynsgröt med rödgröt",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

@@ -20,6 +20,10 @@
     "nl": {
       "value": "Kaiserschmarrn (dikke pannenkoek met melk, gebakken en in stukken)",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekt Kaiserschmarren (med mjölk 3,5 % fett)",
+      "method": "machine"
     }
   },
   "aliases": [
@@ -34,6 +38,14 @@
     {
       "language_code": "en",
       "value": "Kaiserschmarrn",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "kaiserschmarren",
       "kind": "synonym",
       "method": "machine",
       "match_scope": "candidate_only",

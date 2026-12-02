@@ -20,8 +20,21 @@
     "nl": {
       "value": "Meel van groene spelt",
       "method": "human"
+    },
+    "sv": {
+      "value": "Fullkornsmjöl av grön dinkel",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "grünkern",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "grains_cereals"
 }

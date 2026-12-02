@@ -20,8 +20,21 @@
     "nl": {
       "value": "Vanillepudding met ei",
       "method": "human"
+    },
+    "sv": {
+      "value": "Vaniljpudding med ägg",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "vaniljflammeri med ägg",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

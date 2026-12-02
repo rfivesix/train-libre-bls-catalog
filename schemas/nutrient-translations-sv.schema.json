@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Swedish BLS nutrient translations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["language_code", "components", "groups"],
+  "properties": {
+    "language_code": {"const": "sv"},
+    "components": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+    "groups": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+  }
+}

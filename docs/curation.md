@@ -2,7 +2,7 @@
 
 ## Translation policy
 
-The BLS supplies canonical German and English names. Curation adds French, Italian, and Japanese display names without changing either source name. Preserve regional names where a literal translation would lose the food identity; use aliases for common alternatives and transliterations.
+The BLS supplies canonical German and English names. Curation adds French, Italian, Japanese, Spanish, Dutch, and Swedish display names without changing either source name. Preserve regional names where a literal translation would lose the food identity; use aliases for common alternatives and transliterations.
 
 Every translated value records its method (`machine`, `human`, or `machine-reviewed`) and, where applicable, model and review details. Translation work is keyed to BLS code, can be generated in deterministic batches, and must be validated for missing/blank values and duplicate aliases. A translated name is not a new food record.
 
@@ -20,7 +20,7 @@ Aliases are optional localized search terms, not alternate source names. They ar
 
 ## Default portions
 
-`default_portion` is optional and separate from aliases and the packaged-product `product_quantity` / `product_quantity_unit` fields. It stores a positive approximate `grams` mass, short labels in `de`, `en`, `fr`, `it`, and `ja`, plus provenance. These values are Train Libre curation; BLS nutrients remain per 100 g and are never rescaled or described as serving-based.
+`default_portion` is optional and separate from aliases and the packaged-product `product_quantity` / `product_quantity_unit` fields. It stores a positive approximate `grams` mass, short labels in `de`, `en`, `fr`, `it`, `ja`, `es`, `nl`, and `sv`, plus provenance. These values are Train Libre curation; BLS nutrients remain per 100 g and are never rescaled or described as serving-based.
 
 Use a portion only where a common household measure is defensible for the food (for example, a medium whole fruit or a glass of milk). Leave it absent when portions vary materially by preparation, size, recipe, or user practice, or when no recognizable household measure applies. Absence means no default is offered, not zero grams. Do not infer portion mass from nutrients.
 

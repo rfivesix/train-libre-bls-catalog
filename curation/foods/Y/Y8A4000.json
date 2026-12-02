@@ -20,8 +20,21 @@
     "nl": {
       "value": "Griesmeelpudding als dessert met ongekookte aardbeiensaus",
       "method": "human"
+    },
+    "sv": {
+      "value": "Mannagrynsgröt (som dessert) med rå jordgubbssås",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "mannagrynsgröt med jordgubbssås",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

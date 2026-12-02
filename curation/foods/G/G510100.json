@@ -20,12 +20,24 @@
     "nl": {
       "value": "aubergine, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Aubergine, rå",
+      "method": "machine"
     }
   },
   "aliases": [
     {
       "language_code": "en",
       "value": "eggplant",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "äggplanta",
       "kind": "synonym",
       "method": "machine",
       "match_scope": "candidate_only",

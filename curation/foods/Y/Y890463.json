@@ -20,8 +20,21 @@
     "nl": {
       "value": "Salzburger Nockerl (zoet eiergerecht, gebakken)",
       "method": "human"
+    },
+    "sv": {
+      "value": "Ugnsbakade Salzburger Nockerl",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "salzburger nockerl",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

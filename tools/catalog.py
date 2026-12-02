@@ -26,8 +26,8 @@ LICENSE_ID = "CC-BY-4.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 PUBLISHER = "Max Rubner-Institut"
 DOI = "10.25826/Data20251217-134202-0"
-SUPPORTED_LOCALES = ("de", "en", "fr", "it", "ja", "es", "nl")
-TRANSLATED_LOCALES = ("fr", "it", "ja", "es", "nl")
+SUPPORTED_LOCALES = ("de", "en", "fr", "it", "ja", "es", "nl", "sv")
+TRANSLATED_LOCALES = ("fr", "it", "ja", "es", "nl", "sv")
 FOOD_CODE_RE = re.compile(r"^[A-Z][A-Z0-9]{6}$")
 COMPONENT_CODE_RE = re.compile(r"^[A-Z0-9:]+$")
 
@@ -988,6 +988,18 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
     validate_alias_normalization_fixtures()
     records = load_normalized_foods(version)
     components = read_json(normalized_root(version) / "nutrient_components.json")
+    nutrient_sv = read_json(ROOT / "curation" / "nutrient-translations-sv.json")
+    component_codes = {item["component_code"] for item in components}
+    group_names = {item["group_en"] for item in components}
+    if (not isinstance(nutrient_sv, dict)
+        or set(nutrient_sv) != {"language_code", "components", "groups"}
+        or nutrient_sv["language_code"] != "sv"
+        or not isinstance(nutrient_sv["components"], dict)
+        or not isinstance(nutrient_sv["groups"], dict)
+        or set(nutrient_sv["components"]) != component_codes
+        or set(nutrient_sv["groups"]) != group_names
+        or any(not isinstance(value, str) or not value.strip() for value in [*nutrient_sv["components"].values(), *nutrient_sv["groups"].values()])):
+        raise CatalogError("Swedish nutrient translations must cover every component and group")
     overlays, categories = load_curation(version)
     legacy_mappings = load_legacy_mapping(version)
     if not preview:
@@ -1083,17 +1095,24 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
             );
             CREATE TABLE food_translations (
                 barcode TEXT NOT NULL REFERENCES products(barcode),
-                language_code TEXT NOT NULL CHECK (language_code IN ('es', 'nl')),
+                language_code TEXT NOT NULL CHECK (language_code IN ('es', 'nl', 'sv')),
                 name TEXT NOT NULL,
                 category_name TEXT NOT NULL,
                 PRIMARY KEY (barcode, language_code)
             );
             CREATE INDEX food_translations_language_name_idx ON food_translations(language_code, name);
+            CREATE TABLE nutrient_translations (
+                component_code TEXT NOT NULL REFERENCES nutrient_components(component_code),
+                language_code TEXT NOT NULL,
+                name TEXT NOT NULL,
+                group_name TEXT NOT NULL,
+                PRIMARY KEY (component_code, language_code)
+            );
             CREATE TABLE food_default_portions (
                 barcode TEXT PRIMARY KEY REFERENCES products(barcode),
                 mass_grams REAL NOT NULL CHECK (mass_grams > 0),
                 label_de TEXT NOT NULL, label_en TEXT NOT NULL, label_fr TEXT NOT NULL,
-                label_it TEXT NOT NULL, label_ja TEXT NOT NULL, label_es TEXT NOT NULL, label_nl TEXT NOT NULL,
+                label_it TEXT NOT NULL, label_ja TEXT NOT NULL, label_es TEXT NOT NULL, label_nl TEXT NOT NULL, label_sv TEXT NOT NULL,
                 provenance_kind TEXT NOT NULL CHECK (provenance_kind IN ('source-backed', 'train-libre-estimate')),
                 provenance_method TEXT NOT NULL,
                 provenance_note TEXT NOT NULL
@@ -1164,6 +1183,7 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
                 "ja": "未分類",
                 "es": "Sin clasificar",
                 "nl": "Niet ingedeeld",
+                "sv": "Ej kategoriserad",
             }
             names = {
                 "de": food["name_de"],
@@ -1220,7 +1240,7 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
             source_meta.append((product_id, "BLS", code, version, LICENSE_ID, DOI, food["note"]))
             translations_to_insert.extend(
                 (product_id, locale, names[locale], category_names[locale])
-                for locale in (("es", "nl") if all(names.get(x) for x in ("es", "nl")) else ())
+                for locale in ("es", "nl", "sv") if names.get(locale)
             )
             aliases_to_insert.extend(
                 (product_id, alias["language_code"], alias["value"], normalize_alias(alias["value"]), alias["kind"], alias["method"], alias["match_scope"], alias["review_status"])
@@ -1247,7 +1267,7 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
         db.executemany("INSERT INTO food_source_metadata VALUES (?, ?, ?, ?, ?, ?, ?)", source_meta)
         db.executemany("INSERT INTO food_aliases VALUES (?, ?, ?, ?, ?, ?, ?, ?)", aliases_to_insert)
         db.executemany("INSERT INTO food_translations VALUES (?, ?, ?, ?)", translations_to_insert)
-        db.executemany("INSERT INTO food_default_portions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", portions_to_insert)
+        db.executemany("INSERT INTO food_default_portions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", portions_to_insert)
         db.executemany(
             "INSERT INTO legacy_food_mappings VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             [
@@ -1282,6 +1302,10 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
             ],
         )
         db.executemany("INSERT INTO data_origins VALUES (?, ?)", [(origin_ids[label], label) for label in origins])
+        db.executemany("INSERT INTO nutrient_translations VALUES (?, ?, ?, ?)", [
+            (item["component_code"], "sv", nutrient_sv["components"][item["component_code"]], nutrient_sv["groups"][item["group_en"]])
+            for item in components
+        ])
         db.executemany("INSERT INTO source_references VALUES (?, ?)", [(reference_ids[citation], citation) for citation in references])
         db.executemany("INSERT INTO food_nutrients VALUES (?, ?, ?, ?, ?, ?)", all_nutrients)
         source_manifest = read_json(normalized_root(version) / "manifest.json")
@@ -1294,7 +1318,7 @@ def build_app(version: str, output: Path, *, preview: bool, force: bool) -> Path
             "source_license": LICENSE_ID,
             "curated_alias_owner": "Train Libre",
             "curated_alias_count": str(len(aliases_to_insert)),
-            "schema_version": "3",
+            "schema_version": "4",
             "tool_version": TOOL_VERSION,
             "source_manifest_sha256": hashlib.sha256(json_bytes(source_manifest)).hexdigest(),
             "build_mode": "preview" if preview else "release-candidate",

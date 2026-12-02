@@ -20,8 +20,29 @@
     "nl": {
       "value": "Knackworst met broodje en mosterd",
       "method": "human"
+    },
+    "sv": {
+      "value": "Knackkorv med fralla och senap",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "knacker med fralla och senap",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "knackwurst med fralla och senap",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

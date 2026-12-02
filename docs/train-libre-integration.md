@@ -34,7 +34,7 @@ All BLS values are based on 100 g edible portion. No conversion to 100 ml or ser
 
 ## Optional default portions
 
-`food_default_portions` is a catalog-only companion table keyed by the product barcode (`bls:<code>`). It exposes `mass_grams`, five localized labels, and provenance fields. It represents a Train Libre default household measure, not BLS source data and not Open Food Facts package quantity. Consumers must continue to read `product_quantity` and `product_quantity_unit` only as packaged-product quantity; they must query this companion table when they need an optional default serving. If no row exists, show no default. Do not use the portion mass to rewrite per-100-g nutrient values; any serving calculation is a client-side scaling operation and must retain the source basis.
+`food_default_portions` is a catalog-only companion table keyed by the product barcode (`bls:<code>`). It exposes `mass_grams`, localized labels, including `label_sv`, and provenance fields. It represents a Train Libre default household measure, not BLS source data and not Open Food Facts package quantity. Consumers must continue to read `product_quantity` and `product_quantity_unit` only as packaged-product quantity; they must query this companion table when they need an optional default serving. If no row exists, show no default. Do not use the portion mass to rewrite per-100-g nutrient values; any serving calculation is a client-side scaling operation and must retain the source basis.
 
 ## Search and AI matching
 
@@ -42,7 +42,21 @@ Generic, unbranded food queries should search and rank the curated BLS base-food
 
 `food_aliases` is a Train Libre curation table, separate from BLS source records and nutrient facts. Catalog schema 2 adds normalized alias keys, `match_scope` (`identity` or `candidate_only`), and `review_status` (`approved` or `candidate_only`). The app copies these rows into a replaceable local index when importing the catalog. Candidate-only or unreviewed aliases retrieve BLS possibilities but never count as exact identity evidence. Cross-food collisions stay available for ranking or clarification.
 
-Spanish (`es`) and Dutch (`nl`) food names and category labels are stored in the additive `food_translations` table. Search should index these localized names alongside `food_aliases`; they are deliberately not added as duplicate aliases. This preserves the legacy `products` schema while making both names and reviewed aliases available to localized search.
+Spanish (`es`), Dutch (`nl`), and Swedish (`sv`) food names and category labels are stored in `food_translations(barcode, language_code, name, category_name)`. Search should index these localized names alongside `food_aliases`; they are deliberately not added as duplicate aliases. This preserves the legacy `products` schema while making both names and reviewed aliases available to localized search.
+
+## Swedish import and display
+
+Catalog `metadata.schema_version` is `"4"` (with `catalog_manifest.json` declaring `schema_version: 4` and `min_app_schema_version: 4`). Schema 4 adds or extends these exported SQLite fields without modifying existing `products` or `categories` columns:
+
+- `food_translations(barcode, language_code, name, category_name)` — primary key `(barcode, language_code)`, `language_code IN ('es', 'nl', 'sv')`, indexed on `(language_code, name)` (`food_translations_language_name_idx`). Contains one `'sv'` row per `products.barcode` (`7,140` rows) with Swedish food name and category label.
+- `nutrient_translations(component_code, language_code, name, group_name)` — primary key `(component_code, language_code)` referencing `nutrient_components(component_code)`. Contains `'sv'` rows for all `138` BLS nutrient components and `16` nutrient groups; `nutrient_components` definitions, units, formulas, and `food_nutrients` values remain authoritative.
+- `food_default_portions.label_sv` (`TEXT NOT NULL`) — Swedish default household measure label alongside `label_de..label_nl` (currently `3` rows).
+- `food_aliases` — Swedish (`language_code = 'sv'`) entries (`124` `candidate_only` rows) in `(barcode, language_code, alias, normalized_alias, kind, method, match_scope, review_status)` indexed by `(language_code, alias)`. `normalized_alias` lowercases and retains Unicode alphanumeric characters (`isalnum()`), preserving `å`, `ä`, and `ö`.
+
+Required app changes:
+- **Import & storage**: Accept `schema_version = 4` (`min_app_schema_version = 4`), add/migrate local companion tables `food_translations` (`sv` rows), `nutrient_translations`, and `food_default_portions.label_sv`, and import them as replaceable catalog data keyed by `(barcode, language_code)` or `(component_code, language_code)` without altering user diary entries, recipes, or historical nutrition snapshots.
+- **Display**: When app locale is `sv`, select `food_translations.name`, `food_translations.category_name`, `nutrient_translations.name`, `nutrient_translations.group_name`, and `food_default_portions.label_sv`, falling back cleanly (e.g. `en`/`de`) if any row is missing.
+- **Search**: Index `food_translations.name` (`language_code = 'sv'`) alongside Swedish `food_aliases.alias` / `normalized_alias` using existing normalization and ranking rules (preserving `å`/`ä`/`ö` distinctions as well as `match_scope` and `review_status` so `candidate_only` aliases never act as exact identity evidence).
 
 ## Release requirements
 

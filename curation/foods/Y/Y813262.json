@@ -20,8 +20,21 @@
     "nl": {
       "value": "Baba met rum",
       "method": "human"
+    },
+    "sv": {
+      "value": "Baba med rom",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "rumbaba",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "bread_baked_goods"
 }

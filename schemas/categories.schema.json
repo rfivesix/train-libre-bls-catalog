@@ -17,7 +17,7 @@
           "names": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["de", "en", "fr", "it", "ja", "es", "nl"],
+            "required": ["de", "en", "fr", "it", "ja", "es", "nl", "sv"],
             "properties": {
               "de": {"type": "string", "minLength": 1},
               "en": {"type": "string", "minLength": 1},
@@ -25,7 +25,8 @@
               "it": {"type": "string", "minLength": 1},
               "ja": {"type": "string", "minLength": 1},
               "es": {"type": "string", "minLength": 1},
-              "nl": {"type": "string", "minLength": 1}
+              "nl": {"type": "string", "minLength": 1},
+              "sv": {"type": "string", "minLength": 1}
             }
           },
           "emoji": {"type": "string"}

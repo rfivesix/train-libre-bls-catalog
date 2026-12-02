@@ -20,8 +20,21 @@
     "nl": {
       "value": "Groene speltkorrels, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Grön dinkel, hela korn, råa",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "grünkern",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "grains_cereals"
 }

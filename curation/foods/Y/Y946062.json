@@ -20,8 +20,21 @@
     "nl": {
       "value": "Shaslik met een broodje en tomatenketchup",
       "method": "human"
+    },
+    "sv": {
+      "value": "Schaschlik med fralla och tomatketchup",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "grillspett med fralla och tomatketchup",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

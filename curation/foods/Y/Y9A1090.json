@@ -20,8 +20,21 @@
     "nl": {
       "value": "Turkse pizza (lahmacun) gevuld met salade en saus",
       "method": "human"
+    },
+    "sv": {
+      "value": "Turkisk pizza (lahmacun) fylld med sallad och sås",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "lahmacun med sallad och sås",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

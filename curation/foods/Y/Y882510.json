@@ -20,8 +20,21 @@
     "nl": {
       "value": "Halfvolle kwark (min. 20% vet in droge stof) met jam",
       "method": "human"
+    },
+    "sv": {
+      "value": "Halvfet kvarg (minst 20 % fett i torrsubstansen) med sylt",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "halvfet kvarg med sylt",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "dairy"
 }

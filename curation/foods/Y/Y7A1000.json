@@ -20,8 +20,21 @@
     "nl": {
       "value": "Soufflé met gerookte forel",
       "method": "human"
+    },
+    "sv": {
+      "value": "Sufflé med rökt forell",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "sufflé med rökt öring",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

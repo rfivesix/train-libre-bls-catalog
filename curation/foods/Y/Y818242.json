@@ -20,8 +20,21 @@
     "nl": {
       "value": "Kleine kwarkpannenkoekjes, gebakken",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekta små kvargpannkakor",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "stekta kvargplättar",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "bread_baked_goods"
 }

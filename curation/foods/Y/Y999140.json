@@ -20,8 +20,29 @@
     "nl": {
       "value": "Fürst-Pückler-ijs",
       "method": "human"
+    },
+    "sv": {
+      "value": "Fürst-Pückler-glass",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "trefärgad glass",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "neapolitansk glass",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

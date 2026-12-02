@@ -20,8 +20,21 @@
     "nl": {
       "value": "rucola, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Rucola, rå",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "ruccola",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "vegetables"
 }

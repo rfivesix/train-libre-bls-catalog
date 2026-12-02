@@ -20,6 +20,10 @@
     "nl": {
       "value": "banaan, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Banan, rå",
+      "method": "machine"
     }
   },
   "aliases": [
@@ -82,7 +86,8 @@
       "it": "1 banana media",
       "ja": "中サイズのバナナ1本",
       "es": "1 plátano mediano",
-      "nl": "1 middelgrote banaan"
+      "nl": "1 middelgrote banaan",
+      "sv": "1 medelstor banan"
     },
     "provenance": {
       "kind": "train-libre-estimate",

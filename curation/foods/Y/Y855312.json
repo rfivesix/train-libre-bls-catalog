@@ -20,8 +20,21 @@
     "nl": {
       "value": "Ongezoete rodevruchtenpudding",
       "method": "human"
+    },
+    "sv": {
+      "value": "Rote Grütze (rödgröt), osötad",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "osötad röd bärkräm",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

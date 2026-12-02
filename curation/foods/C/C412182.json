@@ -20,8 +20,21 @@
     "nl": {
       "value": "Grof gebroken groene spelt, gekookt, gebakken zonder vet (in de pan)",
       "method": "human"
+    },
+    "sv": {
+      "value": "Fullkornskross av grön dinkel, kokt och stekt utan fett i panna",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "grünkern",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "grains_cereals"
 }

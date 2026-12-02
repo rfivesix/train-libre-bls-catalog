@@ -20,12 +20,24 @@
     "nl": {
       "value": "goudbes/physalis, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Physalis, rå",
+      "method": "machine"
     }
   },
   "aliases": [
     {
       "language_code": "en",
       "value": "physalis",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "kapkrusbär",
       "kind": "synonym",
       "method": "machine",
       "match_scope": "candidate_only",

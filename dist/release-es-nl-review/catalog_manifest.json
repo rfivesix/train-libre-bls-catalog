@@ -1,0 +1,36 @@
+{
+  "source_id": "bls_food_catalog",
+  "channel": "beta",
+  "version": "4.0.0-es-nl-review",
+  "catalog_id": "bls",
+  "catalog_version": "4.0",
+  "schema_version": 3,
+  "min_app_schema_version": 3,
+  "generated_at": "2026-10-29T21:54:23+00:00",
+  "db_file": "train_libre_base_foods.db.gz",
+  "db_compression": "gzip",
+  "db_sha256": "834d694a377487bad1bf9f78f6e64e77bd766d83512b06dade7b3fe5765a8179",
+  "download_sha256": "d4afe7ea4b43eec1c515ce5493e3f048b67057d268a5cd62b63ab03965bbc4f6",
+  "db_size_bytes": 88715264,
+  "download_size_bytes": 27438876,
+  "expected_food_count": 7140,
+  "food_nutrient_fact_count": 985320,
+  "food_alias_count": 706,
+  "food_translation_count": 14280,
+  "legacy_mapping_count": 946,
+  "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notice_file": "THIRD_PARTY_NOTICES.md"
+  },
+  "source": {
+    "publisher": "Max Rubner-Institut",
+    "title": "Bundeslebensmittelschlüssel (BLS), Version 4.0 — Deutsche Nährstoffdatenbank",
+    "doi": "10.25826/Data20251217-134202-0"
+  },
+  "modifications": [
+    "Converted the BLS source workbooks to SQLite while preserving nutrient values and provenance.",
+    "Added Train Libre translations, curated search aliases and categories, and optional default portions.",
+    "Added legacy food ID migration outcomes."
+  ]
+}

@@ -20,8 +20,21 @@
     "nl": {
       "value": "Crème brûlée",
       "method": "human"
+    },
+    "sv": {
+      "value": "Crème brûlée",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "creme brulee",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

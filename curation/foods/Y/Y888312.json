@@ -20,8 +20,21 @@
     "nl": {
       "value": "Zoetekersencompote met minder suiker",
       "method": "human"
+    },
+    "sv": {
+      "value": "Sötkörsbärskompott med reducerad sockerhalt",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "sockerreducerad sötkörsbärskompott",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

@@ -20,8 +20,21 @@
     "nl": {
       "value": "Reine-claude, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Renklodplommon, rått",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "reineclaude",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "fruit"
 }

@@ -19,6 +19,8 @@ A reproducible, lossless conversion of the German Bundeslebensmittelschlüssel (
 | `data/source/bls/4.0/` | Deterministically normalized, reviewable BLS records generated from the source workbook. |
 | `curation/foods/` | Per-food additions: translated display names, aliases, app category IDs, and optional default portions. |
 | `curation/categories.json` | Train Libre's user-facing category vocabulary and localized labels. |
+| `curation/nutrient-translations-sv.json` | Swedish component and nutrient-group names, keyed to the BLS definitions. |
+| `curation/progress/sv-translation.json` | Swedish translation ranges, validation checkpoints, and unresolved terminology. |
 | `curation/migrations/legacy-base-foods.json` | Reviewable mapping from every legacy base-food ID to a BLS ID or an explicit no-equivalent result. |
 | `schemas/` | Machine-readable contracts for source records and curation overlays. |
 | `tools/catalog.py` | Import, losslessness validation, source database build, and app asset build. |

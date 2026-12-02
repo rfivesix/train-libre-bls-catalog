@@ -20,8 +20,21 @@
     "nl": {
       "value": "Vanillepudding als dessert met karamelsaus",
       "method": "human"
+    },
+    "sv": {
+      "value": "Vaniljpudding (som dessert) med kolasås",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "vaniljpudding med karamellsås",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

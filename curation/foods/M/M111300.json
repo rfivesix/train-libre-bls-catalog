@@ -20,6 +20,10 @@
     "nl": {
       "value": "Volle melk, 3,5 % vet, vers, gepasteuriseerd",
       "method": "human"
+    },
+    "sv": {
+      "value": "Helmjölk, färsk, 3,5 % fett, pastöriserad",
+      "method": "machine"
     }
   },
   "aliases": [
@@ -50,7 +54,8 @@
       "it": "1 bicchiere (200 ml)",
       "ja": "コップ1杯（200 ml）",
       "es": "1 vaso (200 ml)",
-      "nl": "1 glas (200 ml)"
+      "nl": "1 glas (200 ml)",
+      "sv": "1 glas (200 ml)"
     },
     "provenance": {
       "kind": "train-libre-estimate",

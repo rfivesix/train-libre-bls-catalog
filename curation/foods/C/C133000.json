@@ -20,6 +20,10 @@
     "nl": {
       "value": "Havervlokken",
       "method": "human"
+    },
+    "sv": {
+      "value": "Havregryn",
+      "method": "machine"
     }
   },
   "aliases": [
@@ -58,6 +62,14 @@
     {
       "language_code": "ja",
       "value": "オートミール",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "havreflingor",
       "kind": "synonym",
       "method": "machine",
       "match_scope": "candidate_only",

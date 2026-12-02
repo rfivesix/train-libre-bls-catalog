@@ -20,8 +20,21 @@
     "nl": {
       "value": "Rodevruchtenpudding met vanillesaus",
       "method": "human"
+    },
+    "sv": {
+      "value": "Rote Grütze (rödgröt) med vaniljsås",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "röd bärkräm med vaniljsås",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

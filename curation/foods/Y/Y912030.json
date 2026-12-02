@@ -20,8 +20,21 @@
     "nl": {
       "value": "Gehaktburger met mosterd",
       "method": "human"
+    },
+    "sv": {
+      "value": "Köttfärsbiff med senap",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "pannbiff med senap",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

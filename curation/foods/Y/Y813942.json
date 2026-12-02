@@ -20,8 +20,21 @@
     "nl": {
       "value": "Kleine boekweitpannenkoekjes, gebakken",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekta små bovetepannkakor",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "stekta boveteplättar",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "bread_baked_goods"
 }

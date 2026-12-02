@@ -20,8 +20,21 @@
     "nl": {
       "value": "Vanille-ijs met slagroom, verse aardbeien en rum",
       "method": "human"
+    },
+    "sv": {
+      "value": "Vaniljgräddglass med vispgrädde, färska jordgubbar och rom",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "vaniljglass med vispgrädde, jordgubbar och rom",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

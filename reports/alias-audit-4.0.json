@@ -1,7 +1,7 @@
 {
   "curation_owner": "Train Libre",
   "counts": {
-    "total": 706,
+    "total": 830,
     "by_language": {
       "de": 517,
       "en": 153,
@@ -9,11 +9,12 @@
       "it": 12,
       "ja": 12,
       "es": 0,
-      "nl": 0
+      "nl": 0,
+      "sv": 124
     },
     "by_review_status": {
       "approved": 4,
-      "candidate_only": 702
+      "candidate_only": 826
     },
     "by_language_review_status": {
       "de": {
@@ -43,13 +44,17 @@
       "nl": {
         "approved": 0,
         "candidate_only": 0
+      },
+      "sv": {
+        "approved": 0,
+        "candidate_only": 124
       }
     },
     "by_match_scope": {
       "identity": 54,
-      "candidate_only": 652
+      "candidate_only": 776
     },
-    "cross_food_collision_groups": 36
+    "cross_food_collision_groups": 41
   },
   "cross_food_collisions": [
     {
@@ -4043,6 +4048,132 @@
         {
           "bls_code": "E612000",
           "value": "パスタ",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        }
+      ]
+    },
+    {
+      "language_code": "sv",
+      "normalized": "chokladglass",
+      "foods": [
+        {
+          "bls_code": "Y993240",
+          "value": "chokladglass",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "Y996340",
+          "value": "chokladglass",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        }
+      ]
+    },
+    {
+      "language_code": "sv",
+      "normalized": "grünkern",
+      "foods": [
+        {
+          "bls_code": "C311000",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C311032",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C317000",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C317032",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C412000",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C412032",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C412182",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "C413000",
+          "value": "grünkern",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        }
+      ]
+    },
+    {
+      "language_code": "sv",
+      "normalized": "jordgubbsglass",
+      "foods": [
+        {
+          "bls_code": "Y993440",
+          "value": "jordgubbsglass",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "Y996240",
+          "value": "jordgubbsglass",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        }
+      ]
+    },
+    {
+      "language_code": "sv",
+      "normalized": "kaiserschmarren",
+      "foods": [
+        {
+          "bls_code": "Y890342",
+          "value": "kaiserschmarren",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "Y890512",
+          "value": "kaiserschmarren",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        }
+      ]
+    },
+    {
+      "language_code": "sv",
+      "normalized": "vaniljglass",
+      "foods": [
+        {
+          "bls_code": "Y991143",
+          "value": "vaniljglass",
+          "match_scope": "candidate_only",
+          "review_status": "candidate_only"
+        },
+        {
+          "bls_code": "Y996140",
+          "value": "vaniljglass",
           "match_scope": "candidate_only",
           "review_status": "candidate_only"
         }

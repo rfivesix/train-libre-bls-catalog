@@ -20,8 +20,21 @@
     "nl": {
       "value": "Crêpes Suzette, gebakken",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekta crêpes Suzette",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "crepes suzette",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

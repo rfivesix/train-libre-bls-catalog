@@ -20,8 +20,21 @@
     "nl": {
       "value": "Kwets, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Sviskonplommon, rått",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "zwetschge",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "fruit"
 }

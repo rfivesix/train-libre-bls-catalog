@@ -20,8 +20,21 @@
     "nl": {
       "value": "Aardbeienijs met ei",
       "method": "human"
+    },
+    "sv": {
+      "value": "Jordgubbsglass med äggula",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "jordgubbsglass",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

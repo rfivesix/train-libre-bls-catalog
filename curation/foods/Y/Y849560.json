@@ -20,8 +20,21 @@
     "nl": {
       "value": "Russische charlotte met Beierse room",
       "method": "human"
+    },
+    "sv": {
+      "value": "Charlotte på ryskt vis med bayersk kräm",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "charlotte russe",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

@@ -20,8 +20,21 @@
     "nl": {
       "value": "Mousse au chocolat met rum",
       "method": "human"
+    },
+    "sv": {
+      "value": "Chokladmousse med rom",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "mousse au chocolat med rom",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

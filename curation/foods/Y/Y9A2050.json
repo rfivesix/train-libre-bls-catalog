@@ -20,8 +20,21 @@
     "nl": {
       "value": "Vanille-ijs met ei, slagroom en verse aardbeien",
       "method": "human"
+    },
+    "sv": {
+      "value": "Vaniljglass med äggula, vispgrädde och färska jordgubbar",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "vaniljglass med vispgrädde och färska jordgubbar",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

@@ -20,8 +20,21 @@
     "nl": {
       "value": "Rodevruchtenpudding op basis van vruchtensap",
       "method": "human"
+    },
+    "sv": {
+      "value": "Rote Grütze (rödgröt) av fruktjuice",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "röd bärkräm av fruktjuice",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

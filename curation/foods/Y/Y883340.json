@@ -20,8 +20,29 @@
     "nl": {
       "value": "Zwartewouddessert met kwark (met alcohol)",
       "method": "human"
+    },
+    "sv": {
+      "value": "Schwarzwaldbägare med kvarg (med alkohol)",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "schwarzwald-bägare med kvarg",
+      "kind": "spelling",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "kvargdessert med surkörsbär, choklad och körsbärsbrännvin",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

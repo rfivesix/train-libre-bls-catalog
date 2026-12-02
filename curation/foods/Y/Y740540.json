@@ -20,8 +20,21 @@
     "nl": {
       "value": "Russische eieren",
       "method": "human"
+    },
+    "sv": {
+      "value": "Ägg på ryskt vis",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "ryska ägg",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

@@ -20,8 +20,29 @@
     "nl": {
       "value": "Gebakken omeletsoufflé",
       "method": "human"
+    },
+    "sv": {
+      "value": "Stekt suffléomelett (omelette soufflé)",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "omelette soufflé",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "suffléomelett",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "prepared_dishes"
 }

@@ -20,6 +20,10 @@
     "nl": {
       "value": "Appel, rauw",
       "method": "human"
+    },
+    "sv": {
+      "value": "Äpple, rått",
+      "method": "machine"
     }
   },
   "aliases": [
@@ -74,7 +78,8 @@
       "it": "1 mela media",
       "ja": "中サイズのりんご1個",
       "es": "1 manzana mediana",
-      "nl": "1 middelgrote appel"
+      "nl": "1 middelgrote appel",
+      "sv": "1 medelstort äpple"
     },
     "provenance": {
       "kind": "train-libre-estimate",

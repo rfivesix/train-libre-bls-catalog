@@ -20,8 +20,29 @@
     "nl": {
       "value": "Groene vruchtenpudding",
       "method": "human"
+    },
+    "sv": {
+      "value": "Grüne Grütze (grön fruktkräm)",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "grön fruktkräm",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    },
+    {
+      "language_code": "sv",
+      "value": "grüne grütze",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }

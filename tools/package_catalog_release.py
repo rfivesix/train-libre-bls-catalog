@@ -62,6 +62,9 @@ def validate_database(path: Path, report_path: Path) -> dict[str, Any]:
         foods = db.execute("SELECT COUNT(*) FROM food_nutrients").fetchone()[0]
         aliases = db.execute("SELECT COUNT(*) FROM food_aliases").fetchone()[0]
         translations = db.execute("SELECT COUNT(*) FROM food_translations").fetchone()[0]
+        translation_counts = dict(db.execute("SELECT language_code, COUNT(*) FROM food_translations GROUP BY language_code"))
+        nutrient_translations = db.execute("SELECT COUNT(*) FROM nutrient_translations WHERE language_code = 'sv'").fetchone()[0]
+        components = db.execute("SELECT COUNT(*) FROM nutrient_components").fetchone()[0]
         metadata = dict(db.execute("SELECT key, value FROM metadata"))
         db.close()
     except sqlite3.Error as exc:
@@ -76,8 +79,12 @@ def validate_database(path: Path, report_path: Path) -> dict[str, Any]:
         or metadata.get("curated_alias_count") != str(aliases)
     ):
         raise ReleaseError("Alias count or Train Libre curation metadata is inconsistent")
-    if translations != counts.get("products", 0) * 2 or translations != counts.get("food_translations"):
-        raise ReleaseError("Spanish and Dutch food translation counts are incomplete")
+    if translation_counts != {locale: products for locale in ("es", "nl", "sv")} or translations != counts.get("food_translations"):
+        raise ReleaseError("Spanish, Dutch, and Swedish food translation counts are incomplete")
+    if nutrient_translations != components:
+        raise ReleaseError("Swedish nutrient translation counts are incomplete")
+    if metadata.get("schema_version") != "4":
+        raise ReleaseError("Catalog database must declare schema version 4")
     if pending:
         raise ReleaseError(f"Catalog still has {pending} pending legacy mappings")
     return report
@@ -104,6 +111,8 @@ def package(
         raise ReleaseError("Release and source catalog versions must not be empty")
 
     report = validate_database(database, report_path)
+    if schema_version != 4 or min_app_schema_version != 4:
+        raise ReleaseError("This catalog requires schema version 4 and minimum app schema version 4")
     output_dir.mkdir(parents=True, exist_ok=True)
     compressed_name = "train_libre_base_foods.db.gz"
     compressed_path = output_dir / compressed_name
@@ -178,8 +187,8 @@ def main() -> int:
     parser.add_argument("--version", required=True, help="Immutable release version, e.g. 4.0.0")
     parser.add_argument("--catalog-version", default="4.0", help="Upstream catalog version")
     parser.add_argument("--channel", default="stable", choices=sorted(CHANNELS))
-    parser.add_argument("--schema-version", type=int, default=3)
-    parser.add_argument("--min-app-schema-version", type=int, default=3)
+    parser.add_argument("--schema-version", type=int, default=4)
+    parser.add_argument("--min-app-schema-version", type=int, default=4)
     parser.add_argument("--database", type=Path, default=DEFAULT_DB)
     parser.add_argument("--build-report", type=Path)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)

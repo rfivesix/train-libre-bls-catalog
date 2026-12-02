@@ -20,8 +20,21 @@
     "nl": {
       "value": "Gedroogde-vruchtencompote gebonden met zetmeel",
       "method": "human"
+    },
+    "sv": {
+      "value": "Kompott på torkad frukt, redd med stärkelse",
+      "method": "machine"
     }
   },
-  "aliases": [],
+  "aliases": [
+    {
+      "language_code": "sv",
+      "value": "torkad fruktkompott redd med stärkelse",
+      "kind": "synonym",
+      "method": "machine",
+      "match_scope": "candidate_only",
+      "review_status": "candidate_only"
+    }
+  ],
   "category_id": "snacks_sweets"
 }
